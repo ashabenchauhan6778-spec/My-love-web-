@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .screen { display: none; flex-direction: column; align-items: center; padding: 20px; }
+        .active { display: flex; }
+        button { background: #ff4d6d; color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 18px; margin-top: 20px; }
+        #noBtn { position: absolute; transition: 0.2s; }
+    </style>
+</head>
+<body>
+    <div id="s1" class="screen active">
+        <h1>Hey Kari... ✨</h1>
+        <button onclick="next(2)">Enter ❤️</button>
+    </div>
+    <div id="s2" class="screen">
+        <h1>Will You Be My Valentine? 🥺</h1>
+        <button onclick="next(3)">YES! ❤️</button>
+        <button id="noBtn" onmouseover="moveBtn()">No ❌</button>
+    </div>
+    <div id="s3" class="screen">
+        <h1>I Love You Forever! ❤️✨</h1>
+    </div>
+    <script>
+        function next(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('s'+n).classList.add('active');
+        }
+        function moveBtn() {
+            const btn = document.getElementById('noBtn');
+            btn.style.top = Math.random() * 80 + '%';
+            btn.style.left = Math.random() * 80 + '%';
+        }
+    </script>
+</body>
+</html>
